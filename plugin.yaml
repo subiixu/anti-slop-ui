@@ -1,0 +1,20 @@
+name: anti-slop-ui
+title: Anti Slop UI
+summary: Sets UI rules for the project, finds AI-looking UI and shows each fix before you agree
+author: Araniko team
+version: 0.1.0
+icon: BrushCleaningIcon
+logo: logo.png
+category: feedback-testing
+needs:
+  araniko: ">=2.21.0"
+screens:
+  - id: review
+    place: project-tab
+    title: Anti Slop UI
+    icon: BrushCleaningIcon
+    entry: screens/anti-slop-ui/index.html
+can:
+  send_briefs: true    # send the fixes you agreed to, or ask for a new scan
+  storage: true        # remember your yes, no and comments until you send them
+  files: read          # read the rules and the list Nayo writes in .araniko/plugins/anti-slop-ui/

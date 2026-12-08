@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti Slop UI</title>
+<link rel="stylesheet" href="slop.css">
+</head>
+<body>
+<!-- Opened without Araniko's script: only this line. -->
+<div class="outside" id="outside" hidden>
+  <span data-icon="brush" aria-hidden="true"></span>
+  <div>Open Anti Slop UI in Araniko to use it.</div>
+</div>
+
+<main class="plug" id="app" hidden>
+  <header class="top">
+    <nav class="views" role="tablist" aria-label="Anti Slop UI">
+      <button type="button" role="tab" class="view" data-view="review" aria-selected="true">To review<span class="n" id="nReview"></span></button>
+      <button type="button" role="tab" class="view" data-view="done" aria-selected="false">Done<span class="n" id="nDone"></span></button>
+      <button type="button" role="tab" class="view" data-view="rules" aria-selected="false">UI rules</button>
+    </nav>
+    <button type="button" class="btn" id="scan"><span data-icon="refresh" aria-hidden="true"></span><span id="scanLabel">Scan again</span></button>
+  </header>
+
+  <section class="body" id="body">
+    <div class="w">
+      <!-- One of: a message (waiting, scanning, clean, failed), the list, or the rules. -->
+      <div class="state" id="state" hidden>
+        <span class="si" id="stateIcon" aria-hidden="true"></span>
+        <h2 class="hd" id="stateTitle"></h2>
+        <p class="sub" id="stateText"></p>
+        <button type="button" class="btn fill" id="stateBtn" hidden></button>
+      </div>
+
+      <div id="review" hidden>
+        <h2 class="hd" id="reviewTitle"></h2>
+        <p class="sub" id="reviewSub"></p>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" class="segb on" data-show="look">Look</button>
+            <button type="button" class="segb" data-show="code">Code</button>
+          </div>
+          <button type="button" class="link" id="agreeAll">Agree to all</button>
+        </div>
+        <div id="list"></div>
+      </div>
+
+      <div id="doneView" hidden>
+        <h2 class="hd">Done</h2>
+        <p class="sub" id="doneSub"></p>
+        <div id="doneList"></div>
+      </div>
+
+      <div id="rules" hidden>
+        <article class="md" id="rulesBody"></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot" hidden>
+    <span class="note" id="footNote"></span>
+    <button type="button" class="btn fill" id="send" disabled><span data-icon="sent" aria-hidden="true"></span><span id="sendLabel">Send to Nayo</span></button>
+  </footer>
+</main>
+
+<div class="line" id="line" role="status" hidden></div>
+
+<script src="icons.js"></script>
+<script src="slop.js"></script>
+</body>
+</html>
